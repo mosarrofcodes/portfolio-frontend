@@ -17,7 +17,7 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
   resumeUrl: "#contact",
   avatarUrl: "/avatar.jpg",
-  siteUrl: "https://mosarrof.dev",
+  siteUrl: "https://royhedmosarrof.vercel.app",
   kpis: [
     { value: "Ruieon", label: "Software Engineer" },
     { value: "5+", label: "Shipped Products" },
