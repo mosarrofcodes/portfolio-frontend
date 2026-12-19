@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { PROFILE } from "@/config/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Royhed Mosarrof — Software Engineer",
-  description:
-    "Software Engineer at Ruieon Technology building EduApplify, full-stack web & desktop applications (Next.js, Express, PostgreSQL, Electron), and native Android software (Kotlin).",
+  title: `${PROFILE.name} — Software Engineer`,
+  description: PROFILE.bio,
+  openGraph: {
+    title: `${PROFILE.name} — Software Engineer`,
+    description: PROFILE.shortBio,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

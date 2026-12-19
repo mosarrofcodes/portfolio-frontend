@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { apiFetch } from "@/lib/api";
 import { PROFILE } from "@/config/profile";
 
 export function ContactSection() {
@@ -20,16 +19,19 @@ export function ContactSection() {
     setError(null);
 
     try {
-      // Sends: POST http://localhost:5000/api/contact with JSON body
-      const res = await apiFetch<{ message: string; id: string }>(
-        "/api/contact",
-        {
-          method: "POST",
-          body: JSON.stringify({ name, email, message }),
-        }
-      );
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
 
-      setSuccess(res.message);
+      const data = (await res.json()) as { message?: string; error?: string };
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to send message.");
+      }
+
+      setSuccess(data.message || "Message sent!");
       setName("");
       setEmail("");
       setMessage("");
@@ -43,21 +45,24 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-28">
+    <section id="contact" className="scroll-mt-12">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-4xl font-black uppercase leading-[0.98] tracking-[-0.04em] sm:text-5xl">
           <span className="block text-slate-100">LET&apos;S BUILD</span>
           <span className="block text-[#2b3240]">TOGETHER</span>
         </h2>
-        <span className="font-mono text-xs text-slate-500">
-          POST /api/contact · Zod
-        </span>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="font-mono text-xs text-slate-400 transition hover:text-emerald-400"
+        >
+          {PROFILE.email}
+        </a>
       </div>
 
       <div className="rounded-3xl border border-[#1b1f27] bg-[#0e1116] p-6 sm:p-7">
         <p className="mb-5 text-sm text-slate-400">
-          Have a software engineering role or project in mind? Send a message
-          directly to my PostgreSQL inbox.
+          Have a software engineering opportunity, technical project, or
+          collaboration in mind? Send a message directly below.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -112,7 +117,7 @@ export function ContactSection() {
               rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write at least 10 characters..."
+              placeholder="Tell me about the role or project..."
               className="w-full rounded-xl border border-[#232936] bg-[#131820] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-500"
             />
           </div>
@@ -143,9 +148,9 @@ export function ContactSection() {
 
       <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#1b1f27] pt-6 text-xs text-slate-500">
         <span>
-          © 2026 {PROFILE.name} · Built with Next.js, Express &amp; PostgreSQL
+          © 2026 {PROFILE.name} · Software Engineer @ {PROFILE.company}
         </span>
-        <span className="font-mono">Carbon Emerald Portfolio</span>
+        <span className="font-mono">{PROFILE.location}</span>
       </footer>
     </section>
   );

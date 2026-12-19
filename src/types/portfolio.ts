@@ -1,50 +1,33 @@
-// Shared TypeScript shapes matching our Prisma tables & Express JSON responses
-
 export interface Project {
-  id: string;
   slug: string;
   title: string;
   subtitle: string;
+  year: string;
   description: string;
   architecture: string;
   impact: string;
   stack: string[];
-  githubUrl: string | null;
-  liveUrl: string | null;
-  sortOrder: number;
-  createdAt: string;
+  repoUrl?: string;
+  repoLabel?: string;
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
-export interface Experience {
+export interface ExperienceItem {
   id: string;
   org: string;
+  orgUrl?: string;
   role: string;
+  location: string;
   description: string;
   dateRange: string;
-  sortOrder: number;
 }
 
-export interface Note {
-  id: string;
+export interface NoteItem {
   slug: string;
   title: string;
   excerpt: string;
   content: string;
+  date: string;
   readTime: string;
-  createdAt: string;
-}
-
-export interface AdminUser {
-  id: string;
-  email: string;
-  name: string;
-}
-
-export interface ContactMessage {
-  id: string;
-  name: string;
-  email: string;
-  message: string;
-  read: boolean;
-  createdAt: string;
 }

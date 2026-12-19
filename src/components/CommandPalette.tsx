@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   Briefcase,
   Check,
@@ -11,7 +10,6 @@ import {
   FolderGit2,
   Home,
   Layers,
-  Lock,
   Mail,
   Search,
 } from "lucide-react";
@@ -25,26 +23,37 @@ interface CommandPaletteProps {
 interface CommandItem {
   id: string;
   label: string;
-  group: "Navigate" | "Actions";
   hint: string;
   icon: typeof Home;
   run: () => void;
 }
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
-  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  // Global keyboard shortcut: Ctrl+K / Cmd+K opens or closes the palette
+  const closePalette = () => {
+    setQuery("");
+    setActiveIndex(0);
+    onOpenChange(false);
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        onOpenChange(!open);
+        if (open) {
+          setQuery("");
+          setActiveIndex(0);
+          onOpenChange(false);
+        } else {
+          onOpenChange(true);
+        }
       } else if (e.key === "Escape" && open) {
+        setQuery("");
+        setActiveIndex(0);
         onOpenChange(false);
       }
     };
@@ -52,32 +61,32 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onOpenChange]);
 
-  // Reset search and focus input whenever modal opens
   useEffect(() => {
     if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 10);
+      inputRef.current?.focus();
     }
   }, [open]);
 
   const items = useMemo<CommandItem[]>(() => {
     const scrollTo = (id: string) => {
       onOpenChange(false);
+      if (id === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     };
 
     return [
-      { id: "home", label: "Go to Home", group: "Navigate", hint: "#home", icon: Home, run: () => scrollTo("home") },
-      { id: "projects", label: "View Selected Projects", group: "Navigate", hint: "#projects", icon: FolderGit2, run: () => scrollTo("projects") },
-      { id: "experience", label: "View Experience & Education", group: "Navigate", hint: "#experience", icon: Briefcase, run: () => scrollTo("experience") },
-      { id: "stack", label: "View Core Tech Stack", group: "Navigate", hint: "#stack", icon: Layers, run: () => scrollTo("stack") },
-      { id: "notes", label: "Read Engineering Notes", group: "Navigate", hint: "#notes", icon: FileText, run: () => scrollTo("notes") },
-      { id: "contact", label: "Jump to Contact Form", group: "Navigate", hint: "#contact", icon: Mail, run: () => scrollTo("contact") },
+      { id: "home", label: "Back to Top", hint: "#home", icon: Home, run: () => scrollTo("home") },
+      { id: "projects", label: "Selected Products & Projects", hint: "#projects", icon: FolderGit2, run: () => scrollTo("projects") },
+      { id: "experience", label: "Experience & Education", hint: "#experience", icon: Briefcase, run: () => scrollTo("experience") },
+      { id: "stack", label: "Core Tech Stack", hint: "#stack", icon: Layers, run: () => scrollTo("stack") },
+      { id: "notes", label: "Engineering Notes", hint: "#notes", icon: FileText, run: () => scrollTo("notes") },
+      { id: "contact", label: "Contact Form", hint: "#contact", icon: Mail, run: () => scrollTo("contact") },
       {
         id: "copy-email",
         label: copied ? "Email Copied!" : "Copy Email Address",
-        group: "Actions",
         hint: PROFILE.email,
         icon: copied ? Check : Copy,
         run: async () => {
@@ -94,29 +103,27 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         },
       },
       {
+        id: "eduapplify",
+        label: "Open EduApplify (Ruieon)",
+        hint: "eduapplify.com",
+        icon: ExternalLink,
+        run: () => {
+          onOpenChange(false);
+          window.open(PROFILE.productUrl, "_blank", "noopener,noreferrer");
+        },
+      },
+      {
         id: "github",
         label: "Open GitHub Profile",
-        group: "Actions",
-        hint: "External",
+        hint: "github.com",
         icon: ExternalLink,
         run: () => {
           onOpenChange(false);
           window.open(PROFILE.githubUrl, "_blank", "noopener,noreferrer");
         },
       },
-      {
-        id: "admin",
-        label: "Open Admin Dashboard",
-        group: "Actions",
-        hint: "/admin",
-        icon: Lock,
-        run: () => {
-          onOpenChange(false);
-          router.push("/admin");
-        },
-      },
     ];
-  }, [copied, onOpenChange, router]);
+  }, [copied, onOpenChange]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -124,12 +131,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     return items.filter(
       (item) =>
         item.label.toLowerCase().includes(q) ||
-        item.hint.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q)
+        item.hint.toLowerCase().includes(q)
     );
   }, [items, query]);
 
-  // ArrowUp / ArrowDown / Enter keyboard navigation inside the palette
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -150,7 +155,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-24 backdrop-blur-sm"
-      onClick={() => onOpenChange(false)}
+      onClick={closePalette}
     >
       <div
         role="dialog"
@@ -170,12 +175,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               setActiveIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="Type a command or jump to a section..."
+            placeholder="Jump to a section or open a link..."
             className="w-full bg-transparent text-sm text-slate-100 outline-none placeholder:text-slate-500"
           />
           <button
             type="button"
-            onClick={() => onOpenChange(false)}
+            onClick={closePalette}
             className="rounded-md border border-[#2b3342] px-1.5 py-0.5 font-mono text-[11px] text-slate-400 hover:text-slate-100 cursor-pointer"
           >
             ESC
@@ -185,7 +190,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="py-8 text-center text-xs text-slate-500">
-              No matching commands found.
+              No matching commands.
             </p>
           ) : (
             filtered.map((item, idx) => {

@@ -1,17 +1,23 @@
-// Central profile config — synced with Ruieon Technology & github.com/mosarrofcodes
 export const PROFILE = {
   name: "Royhed Mosarrof",
-  role: "Software Engineer · Ruieon Technology",
-  bio: "Software Engineer at Ruieon Technology in Dhaka, building EduApplify—a multi-tenant SaaS platform—alongside full-stack web & desktop apps and native Android software.",
+  role: "Software Engineer",
+  company: "Ruieon Technology",
+  companyUrl: "https://ruieon.com",
+  productName: "EduApplify",
+  productUrl: "https://eduapplify.com/en",
+  bio: "Software Engineer at Ruieon Technology building EduApplify—a multi-tenant SaaS admissions platform. I design and ship scalable full-stack web applications, Electron desktop software, and native Android apps with a focus on clean architecture and performance.",
+  shortBio:
+    "Software Engineer at Ruieon Technology building EduApplify, full-stack web & desktop apps, and native Android software.",
   degree: "B.Sc. CSE · HSTU",
   location: "Dhaka, Bangladesh",
-  coreBackend: "Next.js · Express · AWS S3",
+  focus: "Full-Stack Web & Android",
   status: "Software Engineer @ Ruieon",
   email: "royhed.mosarrof1@gmail.com",
   githubUrl: "https://github.com/mosarrofcodes",
   linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
   resumeUrl: "#contact",
   avatarUrl: "/avatar.jpg",
+  siteUrl: "https://mosarrof.dev",
   kpis: [
     { value: "Ruieon", label: "Software Engineer" },
     { value: "5+", label: "Shipped Products" },
