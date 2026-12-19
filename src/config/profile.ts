@@ -1,20 +1,20 @@
-// Central profile config — synced with github.com/mosarrofcodes
+// Central profile config — synced with Ruieon Technology & github.com/mosarrofcodes
 export const PROFILE = {
   name: "Royhed Mosarrof",
-  role: "CSE Engineer (HSTU) · Full-Stack & Android",
-  bio: "B.Sc. CSE student at Hajee Mohammad Danesh Science and Technology University (HSTU) based in Dhaka. I build type-safe full-stack web & desktop apps, native Android camera pipelines, and Explainable AI security systems.",
+  role: "Software Engineer · Ruieon Technology",
+  bio: "Software Engineer at Ruieon Technology in Dhaka, building EduApplify—a multi-tenant SaaS platform—alongside full-stack web & desktop apps and native Android software.",
   degree: "B.Sc. CSE · HSTU",
   location: "Dhaka, Bangladesh",
-  coreBackend: "Express · Prisma · SQL",
-  status: "Available for SWE roles",
+  coreBackend: "Next.js · Express · AWS S3",
+  status: "Software Engineer @ Ruieon",
   email: "royhed.mosarrof1@gmail.com",
   githubUrl: "https://github.com/mosarrofcodes",
   linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
   resumeUrl: "#contact",
   avatarUrl: "/avatar.jpg",
   kpis: [
-    { value: "5+", label: "Core Projects" },
-    { value: "Web + App", label: "Next.js · Kotlin" },
-    { value: "HSTU", label: "B.Sc. in CSE" },
+    { value: "Ruieon", label: "Software Engineer" },
+    { value: "5+", label: "Shipped Products" },
+    { value: "Web + App", label: "Full-Stack & Android" },
   ],
 } as const;

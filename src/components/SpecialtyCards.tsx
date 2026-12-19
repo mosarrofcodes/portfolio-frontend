@@ -14,10 +14,10 @@ export function SpecialtyCards() {
         <div className="mt-6 flex items-end justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold uppercase leading-tight tracking-tight">
-              Full-Stack Web &amp; APIs
+              Full-Stack SaaS &amp; APIs
             </h2>
             <p className="mt-1.5 text-xs font-medium text-emerald-200/75">
-              Next.js · Express · PostgreSQL · Electron
+              Next.js · TypeScript · Express · WebSockets · SQL
             </p>
           </div>
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-400/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -37,10 +37,10 @@ export function SpecialtyCards() {
         <div className="mt-6 flex items-end justify-between gap-3">
           <div>
             <h2 className="text-lg font-extrabold uppercase leading-tight tracking-tight">
-              Native Android &amp; AI
+              Android, Desktop &amp; Cloud
             </h2>
             <p className="mt-1.5 text-xs font-medium text-slate-400">
-              Kotlin · OpenGL ES · Python · XAI IDS
+              Kotlin · Jetpack Compose · Electron · AWS S3
             </p>
           </div>
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/25 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

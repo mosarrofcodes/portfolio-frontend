@@ -133,8 +133,8 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
           </p>
 
           <h1 className="mt-3 text-5xl font-black uppercase leading-[0.95] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-            <span className="block text-slate-100">SYSTEMS &amp;</span>
-            <span className="block text-[#2b3240]">FULL-STACK</span>
+            <span className="block text-slate-100">SOFTWARE</span>
+            <span className="block text-[#2b3240]">ENGINEER</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-400">
