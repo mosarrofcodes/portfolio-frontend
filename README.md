@@ -1,5 +1,7 @@
 # Royhed Mosarrof — Software Engineer Portfolio
 
+**Live Site:** [https://royhedmosarrof.vercel.app/](https://royhedmosarrof.vercel.app/)
+
 Fast, industry-standard software engineer portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, **Zod**, and **Resend**.
 
 ## Highlights
