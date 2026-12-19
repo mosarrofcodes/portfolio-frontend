@@ -23,7 +23,7 @@ export function ProjectsSection() {
           Selected Projects
         </h2>
         <span className="font-mono text-xs text-[#646e80]">
-          {PROJECTS.length} Shipped Systems
+          {PROJECTS.length} Featured Systems
         </span>
       </div>
 
@@ -83,6 +83,11 @@ export function ProjectsSection() {
                     {project.repoLabel || "Code"}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
+                )}
+                {!project.liveUrl && !project.repoUrl && (
+                  <span className="font-mono text-[11px] font-medium text-[#646e80]">
+                    Team · Private
+                  </span>
                 )}
               </div>
             </div>

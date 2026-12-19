@@ -9,7 +9,7 @@ const STACK_GROUPS = [
   },
   {
     label: "Android & Mobile",
-    items: "Kotlin, Jetpack Compose, Camera2, OpenGL ES 3.0, OpenCV, Media3",
+    items: "Kotlin, Jetpack Compose, Flutter, Unity (C#), Camera2, OpenGL ES",
   },
   {
     label: "Cloud & Testing",

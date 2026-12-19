@@ -78,21 +78,19 @@ export const PROJECTS: Project[] = [
     liveLabel: "API",
   },
   {
-    slug: "portfolio-rest-api",
-    title: "Portfolio REST API",
-    tag: "Backend API",
-    subtitle: "Standalone Express 5 + Prisma + PostgreSQL API",
+    slug: "banglakidsacademy",
+    title: "BanglaKidsAcademy",
+    tag: "Unity · In Dev",
+    subtitle: "Interactive Bangla Kids Learning Game (6-Member Team)",
     year: "2026",
     summary:
-      "Type-safe Express 5 & Prisma backend on PostgreSQL with Zod validation and HttpOnly JWT auth.",
+      "Bangla kids learning Android app built in Unity 6 & C# with 13 mini-games, native voice AI, and ML Kit safety.",
     description:
-      "Standalone TypeScript REST API built with Express 5, layered middleware (Helmet, CORS, centralized errors), strict Zod validation, Prisma ORM on Neon PostgreSQL, and HttpOnly JWT cookie authentication.",
+      "Collaborative 6-member Bangla educational Android game featuring animated 2D rigged mascots, 13 interactive learning modules (Bangla finger tracing, counting, stories, quizzes, memory), native Android Bangla speech/TTS, and on-device screen-time & face-distance wellbeing alerts.",
     architecture:
-      "Express 5 + TypeScript (Helmet + CORS + Zod + JWT Auth Middleware) -> Prisma ORM -> Neon PostgreSQL",
-    impact: "Type-Safe REST · HttpOnly JWT · Prisma",
-    stack: ["Express 5", "TypeScript", "PostgreSQL", "Prisma"],
-    repoUrl: "https://github.com/mosarrofcodes/portfolio-backend",
-    repoLabel: "Code",
+      "Unity 6 (C# + URP 2D + UI Toolkit UXML/USS) -> Native Android Java Plugins (SpeechRecognizer bn-BD + TTS + Camera2 / Google ML Kit Face Distance + Locked Video)",
+    impact: "6-Member Team · 13 Modules · In Development",
+    stack: ["Unity 6", "C#", "Android Java", "ML Kit"],
   },
 ];
 
@@ -113,7 +111,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Full-Stack & Native Android Developer",
     location: "Dhaka, Bangladesh",
     description:
-      "Shipped LumaCam (Kotlin/OpenGL ES), ClickCart (Next.js/Prisma), and ResumePilot (React/Electron/Express/MySQL).",
+      "Built LumaCam (Kotlin/OpenGL ES), ClickCart (Next.js/Prisma), ResumePilot (Electron/MySQL), and BanglaKidsAcademy (Unity 6/C#).",
     dateRange: "2024 — Present",
   },
   {
