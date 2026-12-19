@@ -13,7 +13,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Check,
-  Command,
   Mail,
   MapPin,
 } from "lucide-react";
@@ -43,8 +42,7 @@ const MORPH_SPRING = {
   mass: 0.85,
 };
 
-// Standard circular studio portrait: Ultra-HD cutout cleanly framed inside a circle
-// over a neutral executive studio backdrop (soft key light for crisp dark-suit separation).
+// Clean circular DSLR studio portrait with subtle ring border
 function ProfileAvatar({
   size,
   transition,
@@ -56,7 +54,6 @@ function ProfileAvatar({
   const circleClass = isHero
     ? "w-[244px] h-[244px] sm:w-[260px] sm:h-[260px] p-1.5"
     : "w-[112px] h-[112px] p-1";
-  const imgPadClass = isHero ? "pt-4" : "pt-2";
 
   return (
     <motion.div
@@ -64,15 +61,12 @@ function ProfileAvatar({
       transition={transition}
       className={`relative shrink-0 select-none rounded-full ring-1 ring-white/15 bg-gradient-to-b from-white/15 via-white/5 to-transparent shadow-[0_24px_60px_rgba(0,0,0,0.62)] ${circleClass}`}
     >
-      {/* Clean standard neutral studio backdrop + portrait strictly clipped inside the circle */}
-      <div
-        className={`relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_32%,#3b4352_0%,#262c38_52%,#161a23_100%)] ${imgPadClass}`}
-      >
+      <div className="relative h-full w-full overflow-hidden rounded-full bg-[#12161f]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={PROFILE.avatarUrl}
           alt={PROFILE.name}
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-center"
         />
       </div>
     </motion.div>
@@ -394,18 +388,6 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </motion.div>
-
-                  {/* Subtle keyboard shortcut */}
-                  <button
-                    type="button"
-                    onClick={() => setCmdOpen(true)}
-                    className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0a0d12] px-3 py-2 font-mono text-[11px] text-[#646e80] transition hover:border-white/15 hover:text-[#a0a8b8] cursor-pointer"
-                  >
-                    <span>Quick Jump</span>
-                    <span className="inline-flex items-center gap-0.5 text-[#a0a8b8]">
-                      <Command className="h-3 w-3" />K
-                    </span>
-                  </button>
                 </motion.aside>
               </div>
             </div>
