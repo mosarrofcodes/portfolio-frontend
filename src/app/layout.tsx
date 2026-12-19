@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mosarrof — CSE Software Engineer",
+  title: "Royhed Mosarrof — CSE Software Engineer",
   description:
-    "Full-stack CSE software engineer building fast Next.js web applications, Express REST APIs, and PostgreSQL systems.",
+    "Computer Science engineer & full-stack developer building Next.js web apps, Express + PostgreSQL APIs, Flutter apps, and AI security systems.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

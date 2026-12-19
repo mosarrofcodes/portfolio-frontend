@@ -33,3 +33,18 @@ export interface Note {
   readTime: string;
   createdAt: string;
 }
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+}

@@ -1,10 +1,10 @@
 const CORE_STACK = [
-  { name: "Next.js & React", role: "Frontend Framework", badge: "NX", style: "bg-zinc-900 text-white" },
+  { name: "Next.js & React", role: "Full-Stack Web & Electron UI", badge: "NX", style: "bg-zinc-900 text-white" },
   { name: "TypeScript", role: "End-to-End Type Safety", badge: "TS", style: "bg-blue-600 text-white" },
-  { name: "Express.js", role: "REST API & Middleware", badge: "EX", style: "bg-zinc-800 text-zinc-100" },
-  { name: "PostgreSQL", role: "Relational SQL Database", badge: "PG", style: "bg-sky-800 text-white" },
-  { name: "Prisma ORM", role: "Schema & Type-Safe SQL", badge: "PR", style: "bg-teal-900 text-emerald-200" },
-  { name: "Framer Motion", role: "UI Micro-Interactions", badge: "FM", style: "bg-amber-400 text-zinc-950" },
+  { name: "Node & Express.js", role: "REST APIs, Zod & JWT Auth", badge: "EX", style: "bg-zinc-800 text-zinc-100" },
+  { name: "PostgreSQL & MySQL", role: "Relational SQL & Prisma ORM", badge: "SQL", style: "bg-sky-800 text-white" },
+  { name: "Kotlin & Android", role: "Jetpack Compose, Camera2 & OpenGL", badge: "KT", style: "bg-violet-600 text-white" },
+  { name: "Python & AI / IDS", role: "Federated CNN-LSTM & SHAP XAI", badge: "PY", style: "bg-amber-400 text-zinc-950" },
 ] as const;
 
 export function TechStackSection() {
@@ -16,7 +16,7 @@ export function TechStackSection() {
           <span className="block text-[#2b3240]">TECH STACK</span>
         </h2>
         <span className="font-mono text-xs text-slate-500">
-          Production Tools
+          Languages &amp; Tools
         </span>
       </div>
 

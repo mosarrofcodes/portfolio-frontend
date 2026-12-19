@@ -20,6 +20,7 @@ function LinkedInIcon() {
   );
 }
 
+// Compact docked profile card shown in the sticky left column once scrolled past the Hero
 export function ProfileCard() {
   const [copied, setCopied] = useState(false);
 
@@ -29,85 +30,49 @@ export function ProfileCard() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback if clipboard is unavailable
+      // Clipboard API unavailable
     }
   };
 
   return (
-    <aside className="relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-[#1f2530] bg-[#0d1015] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.6)] lg:sticky lg:top-24">
+    <aside className="relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-[#1f2530] bg-[#0d1015]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md">
       {/* Subtle top emerald specular line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent"
       />
 
-      {/* Studio Portrait Slot (swap with your real photo in Phase 7) */}
-      <div className="relative aspect-[1/0.92] w-full overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#0b241d] to-[#0c1017]">
-        <svg
-          viewBox="0 0 320 300"
-          className="h-full w-full"
-          aria-label="Profile portrait placeholder"
-        >
-          <defs>
-            <radialGradient id="emeraldStudio" cx="50%" cy="30%" r="65%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.42" />
-              <stop offset="60%" stopColor="#0c241d" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#090d12" stopOpacity="1" />
-            </radialGradient>
-          </defs>
-          <rect width="320" height="300" fill="url(#emeraldStudio)" />
-          <g stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1">
-            <line x1="64" y1="0" x2="64" y2="300" />
-            <line x1="128" y1="0" x2="128" y2="300" />
-            <line x1="192" y1="0" x2="192" y2="300" />
-            <line x1="256" y1="0" x2="256" y2="300" />
-            <line x1="0" y1="75" x2="320" y2="75" />
-            <line x1="0" y1="150" x2="320" y2="150" />
-            <line x1="0" y1="225" x2="320" y2="225" />
-          </g>
-          <circle
-            cx="160"
-            cy="116"
-            r="46"
-            fill="#0b0f14"
-            stroke="#10b981"
-            strokeOpacity="0.45"
-            strokeWidth="2"
+      {/* Compact Studio Portrait */}
+      <div className="relative aspect-[1/0.86] w-full overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#0b241d] to-[#0c1017]">
+        {PROFILE.avatarUrl ? (
+          <img
+            src={PROFILE.avatarUrl}
+            alt={PROFILE.name}
+            className="h-full w-full object-cover"
           />
-          <path
-            d="M72 300 C74 226, 108 188, 160 188 C212 188, 246 226, 248 300 Z"
-            fill="#0b0f14"
-            stroke="#10b981"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-          />
-        </svg>
+        ) : null}
 
-        <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 font-mono text-[10px] text-slate-300 backdrop-blur-sm">
-          YOUR PHOTO
-        </span>
-
-        <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0c10]/80 px-3 py-1 text-xs font-semibold text-slate-100 backdrop-blur-md">
+        <div className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0c10]/85 px-2.5 py-1 text-[11px] font-semibold text-slate-100 backdrop-blur-md">
           <span className="status-pulse h-2 w-2 rounded-full bg-emerald-500" />
           {PROFILE.status}
         </div>
       </div>
 
-      {/* Identity */}
+      {/* Combined Compact Identity + Bio */}
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-100">
+        <h2 className="text-xl font-extrabold tracking-tight text-slate-100">
           {PROFILE.name}
         </h2>
-        <p className="mt-0.5 text-sm font-semibold text-emerald-400">
+        <p className="mt-0.5 text-xs font-semibold text-emerald-400">
           {PROFILE.role}
         </p>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+        <p className="mt-2 text-xs leading-relaxed text-slate-400">
           {PROFILE.bio}
         </p>
       </div>
 
-      {/* Engineering Metadata */}
-      <div className="space-y-2 border-y border-[#1c222c] py-3.5 text-xs">
+      {/* Metadata */}
+      <div className="space-y-1.5 border-y border-[#1c222c] py-3 text-xs">
         <div className="flex items-center justify-between gap-2">
           <span className="text-slate-400">Education</span>
           <span className="font-mono font-semibold text-slate-100">
@@ -119,21 +84,21 @@ export function ProfileCard() {
           <span className="font-semibold text-slate-100">{PROFILE.location}</span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-slate-400">Core Backend</span>
+          <span className="text-slate-400">Backend</span>
           <span className="font-mono font-semibold text-slate-100">
             {PROFILE.coreBackend}
           </span>
         </div>
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-col gap-2.5">
+      {/* Quick Socials & Resume */}
+      <div className="flex flex-col gap-2">
         <div className="grid grid-cols-3 gap-2">
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400"
           >
             <GitHubIcon />
             GitHub
@@ -142,7 +107,7 @@ export function ProfileCard() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400"
           >
             <LinkedInIcon />
             In
@@ -150,7 +115,7 @@ export function ProfileCard() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400 cursor-pointer"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#1c222c] bg-[#131820] text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:text-emerald-400 cursor-pointer"
           >
             {copied ? (
               <>
@@ -168,7 +133,7 @@ export function ProfileCard() {
 
         <a
           href={PROFILE.resumeUrl}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 text-xs font-bold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-400"
+          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-500 text-xs font-bold text-emerald-950 transition hover:-translate-y-0.5 hover:bg-emerald-400"
         >
           Download Resume
           <ArrowUpRight className="h-4 w-4" />

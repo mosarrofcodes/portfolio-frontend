@@ -1,19 +1,20 @@
-// Central profile config — edit your personal info in one place later (Phase 7)
+// Central profile config — synced with github.com/mosarrofcodes
 export const PROFILE = {
-  name: "Mosarrof",
-  role: "CSE Engineer · Full-Stack",
-  bio: "Computer Science engineer building fast Next.js interfaces, clean Express APIs, and reliable PostgreSQL databases.",
-  degree: "B.Sc. in CSE",
-  location: "Bangladesh",
-  coreBackend: "Express + Postgres",
+  name: "Royhed Mosarrof",
+  role: "CSE Engineer (HSTU) · Full-Stack & Android",
+  bio: "B.Sc. CSE student at Hajee Mohammad Danesh Science and Technology University (HSTU) based in Dhaka. I build type-safe full-stack web & desktop apps, native Android camera pipelines, and Explainable AI security systems.",
+  degree: "B.Sc. CSE · HSTU",
+  location: "Dhaka, Bangladesh",
+  coreBackend: "Express · Prisma · SQL",
   status: "Available for SWE roles",
-  email: "hello@mosarrof.dev",
+  email: "royhed.mosarrof1@gmail.com",
   githubUrl: "https://github.com/mosarrofcodes",
-  linkedinUrl: "https://linkedin.com",
+  linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
   resumeUrl: "#contact",
+  avatarUrl: "/avatar.jpg",
   kpis: [
-    { value: "3+", label: "Full-Stack Systems" },
-    { value: "100%", label: "Type-Safe Stack" },
-    { value: "B.Sc.", label: "Computer Science" },
+    { value: "5+", label: "Core Projects" },
+    { value: "Web + App", label: "Next.js · Kotlin" },
+    { value: "HSTU", label: "B.Sc. in CSE" },
   ],
 } as const;
