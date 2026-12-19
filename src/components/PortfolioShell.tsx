@@ -43,9 +43,9 @@ const MORPH_SPRING = {
   mass: 0.85,
 };
 
-// Shared 3D Pop-Out Circular Portrait: custom dark aurora backdrop inside circle,
-// head & shoulders cleanly popping above the top rim with identical aspect ratio for silky layoutId FLIP.
-function PopOutAvatar({
+// Standard circular studio portrait: Ultra-HD cutout cleanly framed inside a circle
+// over a neutral executive studio backdrop (soft key light for crisp dark-suit separation).
+function ProfileAvatar({
   size,
   transition,
 }: {
@@ -53,58 +53,28 @@ function PopOutAvatar({
   transition: typeof MORPH_SPRING | { duration: number };
 }) {
   const isHero = size === "hero";
-  const boxClass = isHero
-    ? "w-[248px] h-[298px] sm:w-[264px] sm:h-[318px]"
-    : "w-[122px] h-[147px]";
   const circleClass = isHero
-    ? "w-[248px] h-[248px] sm:w-[264px] sm:h-[264px]"
-    : "w-[122px] h-[122px]";
+    ? "w-[244px] h-[244px] sm:w-[260px] sm:h-[260px] p-1.5"
+    : "w-[112px] h-[112px] p-1";
+  const imgPadClass = isHero ? "pt-4" : "pt-2";
 
   return (
     <motion.div
       layoutId="profile-avatar"
       transition={transition}
-      className={`relative shrink-0 select-none ${boxClass}`}
+      className={`relative shrink-0 select-none rounded-full ring-1 ring-white/15 bg-gradient-to-b from-white/15 via-white/5 to-transparent shadow-[0_24px_60px_rgba(0,0,0,0.62)] ${circleClass}`}
     >
-      {/* Layer 1: Custom Obsidian-Emerald Studio Backdrop Circle */}
+      {/* Clean standard neutral studio backdrop + portrait strictly clipped inside the circle */}
       <div
-        className={`absolute inset-x-0 bottom-0 overflow-hidden rounded-full border border-emerald-400/35 bg-[radial-gradient(circle_at_30%_22%,rgba(52,211,153,0.34),rgba(19,43,48,0.92)_46%,rgba(12,18,28,0.98)_82%,#090d14_100%)] shadow-[0_24px_64px_rgba(0,0,0,0.68),inset_0_1px_22px_rgba(52,211,153,0.25)] ${circleClass}`}
+        className={`relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_32%,#3b4352_0%,#262c38_52%,#161a23_100%)] ${imgPadClass}`}
       >
-        {/* Subtle studio light halo + architectural grid inside the circle */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
-            backgroundSize: "14px 14px",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full bg-indigo-500/25 blur-2xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-8 left-1/2 h-24 w-40 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-2xl"
-        />
-      </div>
-
-      {/* Layer 2: Bottom-clipped to exact circle arc, TOP open so head rises above the circle! */}
-      <div className="absolute inset-0 flex items-end justify-center overflow-hidden rounded-b-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={PROFILE.avatarUrl}
           alt={PROFILE.name}
-          className="h-[98%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)]"
+          className="h-full w-full object-cover object-top"
         />
       </div>
-
-      {/* Layer 3: Delicate front bottom glass rim highlight */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 bottom-0 rounded-full border-b border-emerald-300/35 ${circleClass}`}
-      />
     </motion.div>
   );
 }
@@ -165,9 +135,9 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
         >
           {!showDocked ? (
             <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-14">
-              {/* HERO LEFT: Ultra-HD Pop-Out Circular Portrait */}
+              {/* HERO LEFT: Ultra-HD Circular Studio Portrait */}
               <div className="flex flex-col items-center">
-                <PopOutAvatar size="hero" transition={transition} />
+                <ProfileAvatar size="hero" transition={transition} />
 
                 <motion.div
                   layoutId="profile-status"
@@ -289,17 +259,17 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
           )}
         </section>
 
-        {/* ================= FIXED DOCKED LEFT CARD (Physically Morphed From Hero) ================= */}
+        {/* ================= FIXED DOCKED LEFT CARD (Vertically Centered on Desktop) ================= */}
         <AnimatePresence>
           {showDocked && (
-            <div className="pointer-events-none fixed inset-x-0 top-8 z-30 hidden lg:block">
+            <div className="pointer-events-none fixed inset-x-0 top-1/2 z-30 hidden -translate-y-1/2 lg:block">
               <div className="mx-auto max-w-[1120px] px-6">
                 <motion.aside
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="pointer-events-auto relative flex w-[310px] flex-col gap-4 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0e1117]/95 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+                  className="pointer-events-auto relative flex max-h-[calc(100vh-4rem)] w-[310px] flex-col gap-4 overflow-y-auto rounded-3xl border border-white/[0.08] bg-[#0e1117]/95 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.65)] backdrop-blur-xl"
                 >
                   {/* Specular top edge */}
                   <div
@@ -307,9 +277,9 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent"
                   />
 
-                  {/* Shared Pop-Out Circular Photo + Status */}
+                  {/* Shared Circular Studio Photo + Status */}
                   <div className="flex flex-col items-center text-center">
-                    <PopOutAvatar size="dock" transition={transition} />
+                    <ProfileAvatar size="dock" transition={transition} />
 
                     <motion.div
                       layoutId="profile-status"
