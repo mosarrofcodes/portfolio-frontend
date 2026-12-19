@@ -104,8 +104,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Software Engineer · EduApplify",
     location: "Dhaka, Bangladesh",
     description:
-      "Building EduApplify's Next.js App Router frontend, real-time WebSocket workflows, bilingual EN/中文 i18n, and AWS S3 document pipelines.",
-    dateRange: "Present",
+      "Building EduApplify's Next.js App Router frontend, REST APIs, real-time WebSocket workflows, bilingual EN/中文 i18n, and AWS S3 document pipelines.",
+    dateRange: "Feb 2025 — Present",
   },
   {
     id: "independent",
@@ -119,11 +119,11 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "hstu",
     org: "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-    role: "B.Sc. in Computer Science & Engineering",
-    location: "Bangladesh",
+    role: "B.Sc. in Computer Science & Engineering · CGPA 3.58 / 4.00",
+    location: "Dinajpur, Bangladesh",
     description:
       "Core foundations in Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, and System Design.",
-    dateRange: "Undergraduate",
+    dateRange: "2023 — 2027 (Expected)",
   },
 ];
 

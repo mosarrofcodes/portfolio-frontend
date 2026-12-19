@@ -15,7 +15,7 @@ export const PROFILE = {
   email: "royhed.mosarrof1@gmail.com",
   githubUrl: "https://github.com/mosarrofcodes",
   linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
-  resumeUrl: "#contact",
+  resumeUrl: "/resume.pdf",
   avatarUrl: "/avatar.jpg",
   siteUrl: "https://royhedmosarrof.vercel.app",
   kpis: [
