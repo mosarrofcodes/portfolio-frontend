@@ -26,10 +26,7 @@ export function ContactSection() {
       });
 
       const data = (await res.json()) as { message?: string; error?: string };
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send message.");
-      }
+      if (!res.ok) throw new Error(data.error || "Failed to send message.");
 
       setSuccess(data.message || "Message sent!");
       setName("");
@@ -46,31 +43,30 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="scroll-mt-12">
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-        <h2 className="text-4xl font-black uppercase leading-[0.98] tracking-[-0.04em] sm:text-5xl">
-          <span className="block text-slate-100">LET&apos;S BUILD</span>
-          <span className="block text-[#2b3240]">TOGETHER</span>
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#f4f6f9]">
+          Get in Touch
         </h2>
         <a
           href={`mailto:${PROFILE.email}`}
-          className="font-mono text-xs text-slate-400 transition hover:text-emerald-400"
+          className="font-mono text-xs text-emerald-300 transition hover:underline"
         >
           {PROFILE.email}
         </a>
       </div>
 
-      <div className="rounded-3xl border border-[#1b1f27] bg-[#0e1116] p-6 sm:p-7">
-        <p className="mb-5 text-sm text-slate-400">
-          Have a software engineering opportunity, technical project, or
-          collaboration in mind? Send a message directly below.
+      <div className="rounded-[22px] border border-white/[0.075] bg-[#0e1117] p-6">
+        <p className="mb-5 text-sm text-[#a0a8b8]">
+          Have a software engineering role, technical project, or collaboration
+          in mind? Drop a note below.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="contact-name"
-                className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-400"
+                className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#646e80]"
               >
                 Name
               </label>
@@ -81,14 +77,14 @@ export function ContactSection() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-xl border border-[#232936] bg-[#131820] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-[#151a24] px-3.5 py-2.5 text-sm text-[#f4f6f9] outline-none transition placeholder:text-[#646e80] focus:border-emerald-400/60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-email"
-                className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-400"
+                className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#646e80]"
               >
                 Email
               </label>
@@ -99,7 +95,7 @@ export function ContactSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full rounded-xl border border-[#232936] bg-[#131820] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-500"
+                className="w-full rounded-xl border border-white/10 bg-[#151a24] px-3.5 py-2.5 text-sm text-[#f4f6f9] outline-none transition placeholder:text-[#646e80] focus:border-emerald-400/60"
               />
             </div>
           </div>
@@ -107,7 +103,7 @@ export function ContactSection() {
           <div>
             <label
               htmlFor="contact-message"
-              className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-slate-400"
+              className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#646e80]"
             >
               Message
             </label>
@@ -118,7 +114,7 @@ export function ContactSection() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell me about the role or project..."
-              className="w-full rounded-xl border border-[#232936] bg-[#131820] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-500"
+              className="w-full rounded-xl border border-white/10 bg-[#151a24] px-3.5 py-2.5 text-sm text-[#f4f6f9] outline-none transition placeholder:text-[#646e80] focus:border-emerald-400/60"
             />
           </div>
 
@@ -129,7 +125,7 @@ export function ContactSection() {
           )}
 
           {success && (
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-2.5 text-xs font-medium text-emerald-300">
+            <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-950/30 px-4 py-2.5 text-xs font-medium text-emerald-300">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               {success}
             </div>
@@ -138,7 +134,7 @@ export function ContactSection() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 text-sm font-bold text-emerald-950 transition hover:bg-emerald-400 disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#f4f6f9] text-sm font-bold text-[#08090c] transition hover:bg-white disabled:opacity-60 cursor-pointer"
           >
             <Send className="h-4 w-4" />
             {submitting ? "Sending..." : "Send Message"}
@@ -146,7 +142,7 @@ export function ContactSection() {
         </form>
       </div>
 
-      <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#1b1f27] pt-6 text-xs text-slate-500">
+      <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.075] pt-6 text-xs text-[#646e80]">
         <span>
           © 2026 {PROFILE.name} · Software Engineer @ {PROFILE.company}
         </span>

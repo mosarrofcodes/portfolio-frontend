@@ -16,7 +16,7 @@ export const PROFILE = {
   githubUrl: "https://github.com/mosarrofcodes",
   linkedinUrl: "https://www.linkedin.com/in/royhed-mosarrof",
   resumeUrl: "#contact",
-  avatarUrl: "/avatar.jpg",
+  avatarUrl: "/avatar-popout.png",
   siteUrl: "https://mosarrof.dev",
   kpis: [
     { value: "Ruieon", label: "Software Engineer" },

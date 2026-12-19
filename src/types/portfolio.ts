@@ -1,8 +1,10 @@
 export interface Project {
   slug: string;
   title: string;
+  tag: string;
   subtitle: string;
   year: string;
+  summary: string;
   description: string;
   architecture: string;
   impact: string;
